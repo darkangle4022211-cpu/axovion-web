@@ -1,0 +1,319 @@
+/* Preconnect hints emitted in index.html; font @import here for CRA compatibility */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================
+   Axovion.io Global Tokens — Dark, AI-Native, Single Accent
+   =========================================================== */
+
+@layer base {
+  :root {
+    /* ---- Core palette ---- */
+    --ax-bg:            #0A0A0F;
+    --ax-surface:       #12121A;
+    --ax-surface-2:     #161622;
+    --ax-border:        rgba(255, 255, 255, 0.08);
+    --ax-border-strong: rgba(255, 255, 255, 0.14);
+    --ax-heading:       #FFFFFF;
+    --ax-text:          #C0C0C8;
+    --ax-muted:         rgba(192, 192, 200, 0.72);
+    --ax-muted-2:       rgba(192, 192, 200, 0.56);
+
+    /* ---- Single accent (cyan only) ---- */
+    --ax-accent:        #00D4FF;
+    --ax-accent-dim:    #00A8CC;
+    /* Text on cyan buttons (WCAG AA against #00D4FF) */
+    --ax-on-accent:     #04141A;
+
+    /* ---- Semantic status (never decorative) ---- */
+    --ax-success: #10B981;
+    --ax-warn:    #FBBF24;
+    --ax-error:   #EF4444;
+    --ax-info:    #3B82F6;
+
+    /* ---- Radius system ---- */
+    --ax-radius-panel:   16px;   /* cards, panels */
+    --ax-radius-control: 12px;   /* buttons, inputs */
+    --ax-radius-pill:    9999px; /* pills, badges */
+
+    /* ---- shadcn HSL bridge (keeps shadcn components rendering) ---- */
+    /* bg  #0A0A0F => hsl(240 33% 5%)  */
+    --background:         240 33% 5%;
+    --foreground:         240 10% 86%;
+    /* surface #12121A => hsl(240 22% 9%) */
+    --card:               240 22% 9%;
+    --card-foreground:    240 10% 86%;
+    --popover:            240 22% 9%;
+    --popover-foreground: 240 10% 86%;
+    --primary:            0 0% 100%;
+    --primary-foreground: 240 33% 5%;
+    --secondary:          240 18% 12%;
+    --secondary-foreground: 240 10% 86%;
+    --muted:              240 18% 12%;
+    --muted-foreground:   240 6% 70%;
+    --accent:             240 18% 12%;
+    --accent-foreground:  0 0% 100%;
+    --destructive:        0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border:             240 12% 18%;
+    --input:              240 12% 18%;
+    /* Focus ring points at cyan: hsl(195 100% 50%) */
+    --ring:               195 100% 50%;
+    /* Canonical panel radius exposed to shadcn */
+    --radius:             16px;
+
+    /* ---- Motion tokens ---- */
+    --ax-ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+    --ax-ease-inout:      cubic-bezier(0.65, 0, 0.35, 1);
+    --ax-duration-fast:   160ms;
+    --ax-duration:        240ms;
+    --ax-duration-slow:   420ms;
+
+    /* ---- Charts (categorical; non-accent colors allowed here) ---- */
+    --chart-1: 195 100% 50%;
+    --chart-2: 217 91%  60%;
+    --chart-3: 24  95%  53%;
+    --chart-4: 45  96%  56%;
+    --chart-5: 158 64%  52%;
+  }
+
+  /* ---- Force dark theme always ---- */
+  html {
+    color-scheme: dark;
+  }
+  html, body, #root {
+    background: var(--ax-bg);
+    color: var(--ax-text);
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---- Heading defaults ---- */
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+    color: var(--ax-heading);
+  }
+
+  /* ---- Global focus-visible ring in cyan ---- */
+  /* Remove any bare outline-none on interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--ax-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* shadcn normalises border-color */
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  ::selection {
+    background: rgba(0, 212, 255, 0.25);
+    color: #FFFFFF;
+  }
+
+  /* ---- Custom scrollbar ---- */
+  ::-webkit-scrollbar       { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--ax-bg); }
+  ::-webkit-scrollbar-thumb { background: #2a2a36; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a48; }
+}
+
+/* ===========================================================
+   Utility classes
+   =========================================================== */
+@layer utilities {
+  /* Monospace family */
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Tabular figures for any numeric display */
+  .ax-nums {
+    font-variant-numeric: tabular-nums;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Semantic helpers */
+  .ax-heading { color: var(--ax-heading); }
+
+  .ax-mono-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ax-muted);
+  }
+
+  /* Container: max-w-[1400px], responsive horizontal padding */
+  .ax-container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1400px;
+    padding-left: 1.25rem;   /* px-5 */
+    padding-right: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .ax-container { padding-left: 2rem;  padding-right: 2rem;  }  /* px-8 */
+  }
+  @media (min-width: 1024px) {
+    .ax-container { padding-left: 3rem;  padding-right: 3rem;  }  /* px-12 */
+  }
+
+  /* Section vertical rhythm */
+  .ax-section {
+    padding-top: 6rem;     /* py-24 */
+    padding-bottom: 6rem;
+  }
+  @media (min-width: 768px) {
+    .ax-section { padding-top: 8rem; padding-bottom: 8rem; }  /* py-32 */
+  }
+
+  /* Subtle cyan glow for focal points */
+  .glow-cyan {
+    box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.22), 0 0 28px rgba(0, 212, 255, 0.14);
+  }
+  .text-shadow-cyan {
+    text-shadow: 0 0 24px rgba(0, 212, 255, 0.45);
+  }
+}
+
+/* ===========================================================
+   AuroraBg static noise texture (replaces animated gradient blobs)
+   =========================================================== */
+.ax-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Fine grid texture at very low opacity */
+.ax-aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
+}
+
+/* SVG fractal noise layer */
+.ax-aurora-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+}
+
+/* Vignette so edges of page remain clean */
+.ax-aurora-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 212, 255, 0.04) 0%, transparent 70%);
+}
+
+/* ===========================================================
+   CTA focus/hover pulse (cyan only, no orange)
+   =========================================================== */
+@keyframes ax-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.20), 0 0 18px rgba(0, 212, 255, 0.10); }
+  50%       { box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.36), 0 0 32px rgba(0, 212, 255, 0.20); }
+}
+.ax-cta-pulse:hover,
+.ax-cta-pulse:focus-visible {
+  animation: ax-glow-pulse 2s ease-in-out infinite;
+}
+
+/* ===========================================================
+   SplitText word-reveal classes
+   =========================================================== */
+.ax-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+}
+.ax-word-ready {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity  0.9s var(--ax-ease-out),
+    transform 0.9s var(--ax-ease-out),
+    filter   0.9s var(--ax-ease-out);
+}
+
+/* ===========================================================
+   Scroll-reveal utility (.ax-reveal / .ax-reveal-in)
+   Per DESIGN.md: translateY(24px) + opacity over 600ms
+   =========================================================== */
+.ax-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity   0.6s var(--ax-ease-out),
+    transform 0.6s var(--ax-ease-out);
+}
+.ax-reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================================================
+   Bento card mouse-tracking radial highlight
+   =========================================================== */
+.ax-bento-card {
+  position: relative;
+  overflow: hidden;
+}
+.ax-bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ax-ease-out);
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 212, 255, 0.12),
+    transparent 55%
+  );
+}
+.ax-bento-card:hover::before { opacity: 1; }
+
+/* ===========================================================
+   prefers-reduced-motion: neutralise everything
+   =========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  /* Kill all CSS animations and transitions globally */
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* SplitText -- show text immediately */
+  .ax-word { opacity: 1; transform: none; filter: none; }
+
+  /* Scroll reveal -- show immediately */
+  .ax-reveal { opacity: 1; transform: none; }
+
+  /* CTA pulse -- off */
+  .ax-cta-pulse:hover,
+  .ax-cta-pulse:focus-visible { animation: none !important; }
+}
